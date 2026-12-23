@@ -3,6 +3,8 @@ import { error } from 'node:console';
 import { google }  from 'googleapis';
 import 'dotenv/config';
 
+import { removeFromTokenStore } from './auth.js';
+
 const { CLIENT_ID, CLIENT_SECRET, REDIRECT_URI, MONGO_URI, DATABASE_NAME, COLLECTION_NAME } = process.env;
 
 const client = new MongoClient(MONGO_URI);
@@ -86,6 +88,9 @@ export const deletesAccountFromDB =  async (req, res) => {
     if (result.deletedCount === 0) {
       return res.status(404).json({ error: 'Account not found' });
     }
+
+    // Stop fetching Drive files for the removed account
+    removeFromTokenStore(email);
 
     res.json({ message: 'Account deleted successfully' });
   } catch (err) {

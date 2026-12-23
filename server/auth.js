@@ -33,6 +33,13 @@ export const initializeTokenStore = async () => {
   }
 };
 
+export const removeFromTokenStore = (email) => {
+  const existingUserIndex = TOKEN_STORE.findIndex((entry) => entry.email === email);
+  if (existingUserIndex !== -1) {
+    TOKEN_STORE.splice(existingUserIndex, 1);
+  }
+};
+
 export const googleAuthRoute = (req, res) => {
   const state = crypto.randomBytes(16).toString('hex');
   req.session.state = state;
